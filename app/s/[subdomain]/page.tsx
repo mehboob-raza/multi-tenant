@@ -4,7 +4,6 @@ import { blogType } from "@/db/schema"
 import { rootDomain } from "@/middleware"
 import { clerkClient } from "@clerk/nextjs/server"
 import { eq } from "drizzle-orm"
-import Link from "next/link"
 
 
 interface Params {

@@ -14,7 +14,6 @@ const OrgLandingPage = () => {
     const [blogContent, setBlogContent] = useState('')
     const [blogTitle, setBlogTitle] = useState('')
     const selectedOrg = useOrganization()
-    const router = useRouter()
 
 
     const handleCreateBlog = async () => {
@@ -27,8 +26,6 @@ const OrgLandingPage = () => {
         setBlogContent('')
         setBlogTitle('')
 
-        // Redirect to subdomain
-        router.push(`${selectedOrg.organization.slug}.${rootDomain}`)
     }
     return (
         <main>
@@ -36,7 +33,6 @@ const OrgLandingPage = () => {
             <Input value={blogTitle} onChange={(e) => setBlogTitle(e.target.value)} placeholder=' Blog Title' />
             <Textarea value={blogContent} onChange={(e) => setBlogContent(e.target.value)} placeholder='Enter Your Blog Content' />
             <Button onClick={handleCreateBlog}>Create Blog</Button>
-            {selectedOrg && <Link href={`${selectedOrg?.organization?.slug}.${rootDomain}`}>  <Button>View Blogs</Button></Link>}
         </main>
     )
 }
